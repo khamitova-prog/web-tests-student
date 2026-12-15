@@ -16,13 +16,29 @@ npm ci
 npx playwright install chromium
 ```
 
-Для теста профиля скопируйте `.env.example` в `.env` и заполните `E2E_USER_EMAIL` и `E2E_USER_PASSWORD` данными существующего аккаунта Testboard. Гостевой тест можно запустить без этого файла.
+Скопируйте `.env.example` в `.env`. Укажите почту и пароль учебного аккаунта Testboard в `E2E_USER_EMAIL` и `E2E_USER_PASSWORD`.
 
 ```bash
 npm test -- tests/practice -g "Пустая форма"
 npm test -- tests/practice -g "Вход через API"
 npm test -- tests/practice --repeat-each=3
 npm run report
+```
+
+## Лабораторная работа
+
+```bash
+# Один тест
+npx playwright test tests/favorites -g "Первое открытие избранного гостем"
+
+# Три прогона лабораторной
+npx playwright test tests/create tests/favorites --repeat-each=3
+
+# Все тесты проекта
+npx playwright test
+
+# Просмотр отчёта
+npx playwright show-report
 ```
 
 ## Задания курса

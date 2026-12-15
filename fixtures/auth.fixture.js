@@ -3,9 +3,12 @@ import { loadCredentials } from '../configs/environment.js';
 import { applyAuthToLocalStorage, login } from '../helpers/auth.js';
 
 export const test = base.extend({
-  authedPage: async ({ request, page }, use) => {
-    const auth = await login(request, loadCredentials());
-    await applyAuthToLocalStorage(page, auth);
+  account: async ({ request }, use) => {
+    await use(await login(request, loadCredentials()));
+  },
+
+  authedPage: async ({ account, page }, use) => {
+    await applyAuthToLocalStorage(page, account);
     await use(page);
   },
 });
